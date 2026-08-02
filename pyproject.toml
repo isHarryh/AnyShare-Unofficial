@@ -1,6 +1,6 @@
 [project]
 name = "AnyShare-Unofficial"
-version = "1.0.0"
+version = "1.1.0"
 description = "AiShu AnyShare Cloud Drive Unofficial API Client Library"
 authors = [{ name = "Harry Huang", email = "harryhuang2652@qq.com" }]
 license = "MIT"
