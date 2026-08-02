@@ -68,17 +68,19 @@ class AnonymousClient(BaseClient):
                     break
         if not token_value:
             if self._password is None:
-                raise AnyShareInputError('Missing password')
-            data = {
-                "id": sharing_id,
-                "password": self._password,
-            }
+                raise AnyShareInputError(
+                    "Failed to obtain anonymous token from sharing link, possibly missing password"
+                )
+            data = {"id": sharing_id, "password": self._password}
             r = self._client.post(f"{self._base_url}/link", data=data)
+            if not (200 <= r.status_code < 400):
+                r.raise_for_status()
             token_value = self._client.cookies.get(token_name)
             if not token_value:
                 raise AnyShareAuthError(
                     f"Failed to obtain anonymous token from sharing link " f"(expected cookie '{token_name}')"
                 )
+
         self._client.headers["Authorization"] = f"Bearer {token_value}"
         self._logger.debug("Extracted anonymous token for sharing_id=%s", sharing_id)
 
